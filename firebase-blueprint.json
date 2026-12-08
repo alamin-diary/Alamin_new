@@ -1,0 +1,152 @@
+{
+  "entities": {
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Private tutor profile and identity information stored per authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "qualification": { "type": "string" },
+        "instituteName": { "type": "string" },
+        "phone": { "type": "string" },
+        "subjectSpecialty": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "teacherName", "createdAt", "updatedAt"]
+    },
+    "TutorClass": {
+      "title": "TutorClass",
+      "description": "A class or batch configured by the tutor in settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "defaultMonthlyFee": { "type": "integer" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "defaultMonthlyFee", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "A student enrolled under the tutor.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "roll": { "type": "string" },
+        "classId": { "type": "string" },
+        "className": { "type": "string" },
+        "name": { "type": "string" },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE"] },
+        "subject": { "type": "string" },
+        "parentName": { "type": "string" },
+        "fatherName": { "type": "string" },
+        "motherName": { "type": "string" },
+        "phone": { "type": "string" },
+        "monthlyFee": { "type": "integer" },
+        "startDate": { "type": "string" },
+        "notes": { "type": "string" },
+        "photoBase64": { "type": "string", "description": "Optional compressed JPEG thumbnail encoded as Base64." },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "roll",
+        "classId",
+        "className",
+        "name",
+        "monthlyFee",
+        "startDate",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FeePayment": {
+      "title": "FeePayment",
+      "description": "A monthly tuition fee payment transaction for a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "className": { "type": "string" },
+        "monthKey": { "type": "string", "description": "Billing month in yyyy-MM format." },
+        "amountPaid": { "type": "integer", "description": "Amount paid in BDT." },
+        "paymentDate": { "type": "string", "description": "Date of payment in yyyy-MM-dd format." },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["CASH", "BKASH", "NAGAD", "BANK", "OTHER"]
+        },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "studentId",
+        "studentName",
+        "className",
+        "monthKey",
+        "amountPaid",
+        "paymentDate",
+        "paymentMethod",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily student attendance status for a specific date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "className": { "type": "string" },
+        "dateKey": { "type": "string", "description": "Attendance date in yyyy-MM-dd format." },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "studentId",
+        "studentName",
+        "className",
+        "dateKey",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Tutor profile document owned by userId."
+    },
+    "/users/{userId}/classes/{classId}": {
+      "schema": { "$ref": "#/entities/TutorClass" },
+      "description": "Tutor-configured classes or batches subcollection owned by userId."
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Students subcollection owned by userId."
+    },
+    "/users/{userId}/feePayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/FeePayment" },
+      "description": "Monthly fee payment records subcollection owned by userId."
+    },
+    "/users/{userId}/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance records subcollection owned by userId."
+    }
+  }
+}

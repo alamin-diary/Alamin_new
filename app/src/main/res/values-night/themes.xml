@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.TutorKhata" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/launch_bg_dark</item>
+        <item name="android:statusBarColor">@color/launch_emerald</item>
+    </style>
+</resources>

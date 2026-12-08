@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TutorKhata" parent="Base.Theme.TutorKhata">
+        <item name="android:windowSplashScreenBackground">@color/launch_emerald</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/launch_emerald</item>
+    </style>
+</resources>

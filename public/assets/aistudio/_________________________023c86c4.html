@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>নতুন শিক্ষার্থী যোগ করুন</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #07110e;
+    --panel: #0d1714;
+    --field: #1b2d26;
+    --border: #3c5549;
+    --text: #f3f6f3;
+    --muted: #a6b5ae;
+    --green: #5bc99d;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 14px 12px 0;
+    background: radial-gradient(ellipse at top, #20372e 0, var(--page) 52%);
+    color: var(--text);
+    font-family: system-ui, "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+  }
+  .form-card {
+    width: min(100%, 560px);
+    margin: 0 auto;
+    padding: 18px 18px 0;
+    border-radius: 22px 22px 0 0;
+    background: var(--panel);
+    box-shadow: 0 18px 55px #0008;
+  }
+  .heading { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+  h1 { margin:0 0 3px; font-size:clamp(19px, 5vw, 24px); font-weight:750; }
+  .subtitle { color:#9baea4; font-size:12.5px; }
+  .close {
+    border:0; background:transparent; color:#b8c8bf; line-height:1; cursor:pointer; padding:2px 4px;
+  }
+  .close svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; display:block; }
+  .rule { height:1px; background:#35483e; margin:14px 0 16px; }
+  .field-group { margin: 0 0 14px; min-width:0; }
+  label, .group-label { display:block; margin:0 0 6px; font-size:14.5px; font-weight:650; }
+  .input-card {
+    min-height:50px;
+    display:flex; align-items:center; gap:11px;
+    padding:0 13px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:var(--field);
+    box-shadow: inset 0 1px 0 #ffffff08;
+  }
+  .input-card:focus-within { border-color:#62cda5; box-shadow:0 0 0 2px #5bc99d22; }
+  .input-card input, .input-card select, .input-card textarea {
+    min-width:0; width:100%; border:0; outline:0; background:transparent;
+    color:var(--text); font:inherit; font-size:15px; padding:12px 0;
+  }
+  .input-card input::placeholder, .input-card textarea::placeholder { color:#91a39a; opacity:1; }
+  .input-card select { appearance:none; }
+  .input-card input[type=date] { appearance:none; -webkit-appearance:none; display:block; min-height:24px; text-align:left; color-scheme:dark; }
+  .input-card input[type=date]::-webkit-date-and-time-value { text-align:left; min-height:1.3em; }
+  .date-wrap { position:relative; flex:1; min-width:0; display:flex; align-items:center; min-height:50px; }
+  .date-text { font-size:15px; white-space:nowrap; pointer-events:none; }
+  .input-card .date-wrap input[type=date] { position:absolute; inset:0; width:100%; height:100%; padding:0; opacity:0; cursor:pointer; }
+  @media (max-width:420px) { .date-text { font-size:14px; } }
+  .icon { width:23px; height:23px; flex:0 0 23px; display:grid; place-items:center; }
+  .icon svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  .mint{color:#64c9a5}.teal{color:#52cbb5}.lime{color:#62c99b}.blue{color:#80aaff}
+  .purple{color:#a98be9}.pink{color:#dc7ab6}.green{color:#48d28b}.gold{color:#edc343}.orange{color:#e7ad6b}
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .gender-options { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .gender-option {
+    min-height:48px; border:1px solid #35483e; border-radius:12px;
+    background:var(--field); color:#dce7e0; font:inherit; font-weight:650;
+    display:flex; align-items:center; justify-content:center; gap:10px; cursor:pointer;
+  }
+  .gender-option.active { background:#245440; border-color:#5bc99d; color:#dff8ec; }
+  .gender-option .icon { color:#a9b9b1; }
+  .gender-option.active .icon { color:#64cda5; }
+
+  /* আরও তথ্য (ভাঁজ করা অংশ) */
+  details.more { margin: 2px 0 6px; border:1px dashed #46605268; border-radius:14px; background:#0f1d18; }
+  details.more summary {
+    list-style:none; cursor:pointer; padding:12px 14px;
+    display:flex; align-items:center; gap:10px; font-weight:650; font-size:14.5px; color:#cfe3d9;
+  }
+  details.more summary::-webkit-details-marker { display:none; }
+  details.more summary small { color:var(--muted); font-weight:400; font-size:12px; margin-left:auto; }
+  details.more summary .chev { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s; flex:0 0 18px; }
+  details.more[open] summary .chev { transform:rotate(180deg); }
+  details.more .more-body { padding:2px 14px 2px; }
+
+  /* নিচে স্থির বাটন */
+  .actions {
+    position:sticky; bottom:0; z-index:5;
+    display:flex; gap:10px;
+    margin:0 -18px; padding:12px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+    background:linear-gradient(to bottom, #0d171400, var(--panel) 22%);
+    border-top:1px solid #1f2f28;
+  }
+  button.action {
+    min-height:50px; border-radius:13px; padding:0 18px; font:inherit;
+    font-weight:700; cursor:pointer; flex:1;
+  }
+  .cancel { color:#d7e2dc; background:transparent; border:1px solid #53665c; }
+  .save { display:inline-flex; align-items:center; justify-content:center; gap:8px; color:#062116; background:#55c995; border:1px solid #55c995; flex:2 !important; }
+  .save svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+  .status { min-height:0; margin:0 0 8px; color:#8edab8; font-size:13px; }
+  .status:empty { display:none; }
+  @media (max-width:420px) {
+    body { padding:8px 6px 0; }
+    .form-card { padding:15px 13px 0; border-radius:18px 18px 0 0; }
+    .actions { margin:0 -13px; padding-left:13px; padding-right:13px; }
+    .two-col { gap:8px; }
+    .input-card { padding:0 10px; gap:8px; }
+    .input-card input, .input-card select { font-size:14px; }
+    details.more summary small { display:none; }
+  }
+</style>
+</head>
+<body>
+<main class="form-card">
+  <header class="heading">
+    <div>
+      <h1>নতুন শিক্ষার্থী যোগ করুন</h1>
+      <div class="subtitle">শিক্ষার্থীর তথ্য পূরণ করুন</div>
+    </div>
+    <button class="close" type="button" aria-label="বন্ধ করুন" onclick="document.querySelector('form').reset(); setGender('ছাত্র');"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </header>
+  <div class="rule"></div>
+
+  <form id="studentForm">
+    <div class="field-group">
+      <label for="studentName">শিক্ষার্থীর নাম *</label>
+      <div class="input-card">
+        <span class="icon mint"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <input id="studentName" name="studentName" placeholder="শিক্ষার্থীর নাম লিখুন" required>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <span class="group-label">শিক্ষার্থীর ধরন *</span>
+      <div class="gender-options">
+        <button class="gender-option active" type="button" data-gender="ছাত্র" onclick="setGender('ছাত্র')"><span class="icon"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>ছাত্র</button>
+        <button class="gender-option" type="button" data-gender="ছাত্রী" onclick="setGender('ছাত্রী')"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>ছাত্রী</button>
+      </div>
+      <input type="hidden" id="gender" name="gender" value="ছাত্র">
+    </div>
+
+    <div class="two-col">
+      <div class="field-group">
+        <label for="roll">রোল নম্বর</label>
+        <div class="input-card"><span class="icon teal"><svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></span><input id="roll" name="roll" placeholder="রোল নম্বর"></div>
+      </div>
+      <div class="field-group">
+        <label for="className">শ্রেণি *</label>
+        <div class="input-card"><span class="icon lime"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><input id="className" name="className" placeholder="শ্রেণি" required></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="subject">বিষয়</label>
+      <div class="input-card"><span class="icon blue"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><input id="subject" name="subject" placeholder="যেমন: গণিত, ইংরেজি"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="field-group">
+        <label for="phone">ফোন নম্বর</label>
+        <div class="input-card"><span class="icon green"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><input id="phone" name="phone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+      </div>
+      <div class="field-group">
+        <label for="fee">টাকার পরিমাণ</label>
+        <div class="input-card"><span class="icon gold"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span><input id="fee" name="fee" type="number" min="0" inputmode="numeric" placeholder="টাকা"></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="startDate">শুরুর তারিখ</label>
+      <div class="input-card"><span class="icon orange"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div class="date-wrap"><span class="date-text" id="dateText"></span><input id="startDate" name="startDate" type="date" aria-label="শুরুর তারিখ"></div></div>
+    </div>
+
+    <details class="more">
+      <summary>
+        <span class="icon purple"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+        আরও তথ্য <small>পিতা, মাতা, মন্তব্য</small>
+        <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="more-body">
+        <div class="field-group">
+          <label for="father">পিতার নাম</label>
+          <div class="input-card"><span class="icon purple"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><input id="father" name="father" placeholder="পিতার নাম লিখুন"></div>
+        </div>
+        <div class="field-group">
+          <label for="mother">মাতার নাম</label>
+          <div class="input-card"><span class="icon pink"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span><input id="mother" name="mother" placeholder="মাতার নাম লিখুন"></div>
+        </div>
+        <div class="field-group">
+          <label for="note">মন্তব্য</label>
+          <div class="input-card"><span class="icon mint"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><input id="note" name="note" placeholder="প্রয়োজনীয় মন্তব্য লিখুন"></div>
+        </div>
+      </div>
+    </details>
+
+    <div class="actions">
+      <div class="status" id="status" role="status" style="display:none"></div>
+      <button class="action cancel" type="reset" onclick="setTimeout(()=>setGender('ছাত্র'),0)">বাতিল</button>
+      <button class="action save" type="submit"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>সংরক্ষণ করুন</button>
+    </div>
+  </form>
+</main>
+<script>
+(function setToday() {
+  const d = new Date();
+  const iso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const el = document.getElementById('startDate');
+  el.defaultValue = iso;
+  el.value = iso;
+  renderDate();
+  el.addEventListener('input', renderDate);
+  el.addEventListener('change', renderDate);
+  el.addEventListener('click', function() { try { el.showPicker(); } catch (e) {} });
+  document.getElementById('studentForm').addEventListener('reset', function() { setTimeout(renderDate, 0); });
+})();
+function renderDate() {
+  const months = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  const v = document.getElementById('startDate').value;
+  const out = document.getElementById('dateText');
+  if (!v) { out.textContent = 'তারিখ নির্বাচন করুন'; return; }
+  const p = v.split('-');
+  out.textContent = parseInt(p[2], 10) + ' ' + months[parseInt(p[1], 10) - 1] + ' ' + p[0];
+}
+function setGender(value) {
+  document.getElementById('gender').value = value;
+  document.querySelectorAll('.gender-option').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.gender === value);
+  });
+}
+document.getElementById('studentForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(this).entries());
+  const s = document.getElementById('status');
+  s.style.display = 'none';
+  const btn = this.querySelector('.save');
+  const old = btn.innerHTML;
+  btn.textContent = 'নমুনা: সংরক্ষণ হয়নি';
+  setTimeout(() => { btn.innerHTML = old; }, 1800);
+  console.log(data);
+});
+</script>
+</body>
+</html>

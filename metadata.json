@@ -1,0 +1,8 @@
+{
+  "name": "টিউটর খাতা আসল (১)🙂",
+  "description": "প্রাইভেট টিউটরের জন্য শিক্ষার্থীদের তথ্য, মাসিক বেতন ও দৈনিক হাজিরা ব্যবস্থাপনার আধুনিক বাংলা অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
